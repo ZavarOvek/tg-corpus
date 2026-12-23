@@ -57,7 +57,8 @@ TG_API_HASH=abcdef...
 tg-corpus fetch @some_channel -o raw.jsonl --limit 5000
 ```
 
-`.env` in the current directory is loaded automatically. Ordinary environment variables work too, for
+`.env` is loaded automatically from the current directory or, if it is not there,
+from the nearest parent directory. Ordinary environment variables work too, for
 example in CI.
 
 On first run Telethon asks for your phone number and login code, then stores

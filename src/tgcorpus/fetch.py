@@ -26,7 +26,8 @@ def _load_dotenv() -> None:
     """Load a .env file from the current directory or its parents, if present.
 
     Without ``usecwd`` python-dotenv searches from this file's directory, which
-    is site-packages when the package is installed. A missing .env is fine: real environment variables work either way.
+    is site-packages when the package is installed. A missing .env is fine:
+    real environment variables work either way.
     """
     load_dotenv(find_dotenv(usecwd=True))
 
