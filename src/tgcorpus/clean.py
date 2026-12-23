@@ -8,9 +8,10 @@ from __future__ import annotations
 import re
 
 _URL = re.compile(r"https?://\S+|t\.me/\S+|www\.\S+", re.IGNORECASE)
-# Not preceded by a word char or a dot, so the "@ukr.net" in "news@ukr.net" is
-# left alone instead of being cut down to "news.net".
-_MENTION = re.compile(r"(?<![\w.])@\w{3,}")
+# Not preceded by a word char, so the "@ukr.net" in "news@ukr.net" is left alone
+# instead of being cut down to "news.net". A dot before "@" is the end of the
+# previous sentence ("Підписуйся.@channel"): an email name cannot end with one.
+_MENTION = re.compile(r"(?<!\w)@\w{3,}")
 _HASHTAG = re.compile(r"#\w+")
 # Emoji and pictographs (main Unicode blocks) + variation selectors
 _EMOJI = re.compile(

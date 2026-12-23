@@ -44,6 +44,10 @@ class TestCleanText:
         assert "news@ukr.net" in out
         assert "@channel_bot" not in out
 
+    def test_mention_glued_to_a_full_stop_is_removed(self):
+        assert clean_text("Підписуйся.@channel_ua") == "Підписуйся."
+        assert "ivan.petrenko@ukr.net" in clean_text("пиши на ivan.petrenko@ukr.net")
+
     def test_keycap_emoji_removed_whole(self):
         assert clean_text("Натисни 1\ufe0f\u20e3 або 2\ufe0f\u20e3") == "Натисни 1 або 2"
 
