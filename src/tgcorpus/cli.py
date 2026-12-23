@@ -11,12 +11,8 @@ import asyncio
 import sys
 from pathlib import Path
 
-from dotenv import load_dotenv
-
 from . import io
 from .pipeline import run_pipeline
-
-load_dotenv()  # reads .env in the current working directory, if present
 
 
 def build_parser() -> argparse.ArgumentParser:

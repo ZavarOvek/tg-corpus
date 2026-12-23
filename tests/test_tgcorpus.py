@@ -249,3 +249,13 @@ class TestCliClean:
 
     def test_missing_input(self, tmp_path: Path):
         assert main(["clean", str(tmp_path / "nope.jsonl")]) == 1
+
+
+def test_env_file_is_read_from_the_working_directory(tmp_path, monkeypatch):
+    # setenv before delenv, so that monkeypatch also removes what .env adds
+    for name in ("TG_API_ID", "TG_API_HASH"):
+        monkeypatch.setenv(name, "")
+        monkeypatch.delenv(name)
+    (tmp_path / ".env").write_text("TG_API_ID=777\nTG_API_HASH=from-file\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    assert get_credentials() == (777, "from-file")

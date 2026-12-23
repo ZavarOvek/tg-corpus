@@ -15,6 +15,9 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
   survive as a stray `⃣`.
 - A line starting with `)`, `»`, `,` and similar is no longer glued to the
   line above it when the space before punctuation is removed.
+- `.env` is read from the directory the command is run in. With a regular
+  (non-editable) install it was searched for next to the installed package and
+  never found.
 
 ### Changed
 - `fetch.py` docstrings now match the packaging: `telethon` and
